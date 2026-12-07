@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" fill="none">
+  <defs>
+    <linearGradient id="bg01" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b12"/>
+      <stop offset="55%" stop-color="#11284b"/>
+      <stop offset="100%" stop-color="#193E75"/>
+    </linearGradient>
+    <linearGradient id="jersey01" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#193E75"/>
+      <stop offset="60%" stop-color="#0e2242"/>
+      <stop offset="100%" stop-color="#070c14"/>
+    </linearGradient>
+    <radialGradient id="glow01" cx="50%" cy="38%" r="52%">
+      <stop offset="0%" stop-color="#5CE68B" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#193E75" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#070b12" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="460" fill="url(#bg01)"/>
+  <rect width="400" height="460" fill="url(#glow01)"/>
+
+  <!-- Electro PCB Background Lines -->
+  <g stroke="#3b7be0" stroke-width="1.3" stroke-opacity="0.28" stroke-linecap="round">
+    <path d="M0 70 H62 L88 96 H154"/>
+    <path d="M400 84 H334 L306 112 H256"/>
+    <path d="M0 240 H54 L78 216 H112"/>
+    <path d="M400 250 H340 L314 224 H284"/>
+    <path d="M36 0 V140 L60 164 V280"/>
+    <path d="M364 0 V132 L340 156 V296"/>
+  </g>
+  <g stroke="#5CE68B" stroke-width="1.4" stroke-opacity="0.35">
+    <path d="M24 340 H94 L118 316"/>
+    <path d="M376 340 H306 L282 316"/>
+  </g>
+  <circle cx="88" cy="96" r="3" fill="#5CE68B" opacity="0.65"/>
+  <circle cx="306" cy="112" r="3" fill="#5CE68B" opacity="0.65"/>
+
+  <!-- Cyber HUD Ring Behind Player -->
+  <circle cx="200" cy="176" r="106" stroke="#2f6dc9" stroke-width="1.5" stroke-dasharray="14 8" opacity="0.55"/>
+  <circle cx="200" cy="176" r="94" stroke="#5CE68B" stroke-width="1.2" stroke-dasharray="6 18" opacity="0.5"/>
+
+  <!-- Big Subtle Jersey Number Watermark -->
+  <text x="200" y="138" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="96" fill="#5CE68B" fill-opacity="0.06">01</text>
+
+  <!-- Shoulders & Esports Jersey -->
+  <path d="M52 460 C56 334, 102 276, 160 264 L200 296 L240 264 C298 276, 344 334, 348 460 Z" fill="url(#jersey01)" stroke="#2b68c4" stroke-width="2"/>
+  <!-- Neon Trim Stripes on Jersey -->
+  <path d="M98 318 L152 282 L166 350 L118 460" fill="none" stroke="#5CE68B" stroke-width="3" opacity="0.72"/>
+  <path d="M302 318 L248 282 L234 350 L282 460" fill="none" stroke="#5CE68B" stroke-width="3" opacity="0.72"/>
+  <!-- Collar -->
+  <path d="M158 264 L200 304 L242 264" fill="#070b12" stroke="#5CE68B" stroke-width="2.5"/>
+
+  <!-- FD Crest on Jersey -->
+  <g transform="translate(242, 326)">
+    <polygon points="18,0 36,9 32,32 18,42 4,32 0,9" fill="#081222" stroke="#5CE68B" stroke-width="1.8"/>
+    <text x="18" y="25" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="13" fill="#ffffff">FD</text>
+  </g>
+  <!-- Jersey Number Badge -->
+  <text x="132" y="368" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="30" fill="#e2eeff" opacity="0.9">#01</text>
+
+  <!-- Neck & Face -->
+  <rect x="176" y="218" width="48" height="58" rx="16" fill="#e6baa0"/>
+  <path d="M176 232 Q200 248 224 232 L224 218 H176 Z" fill="#000000" opacity="0.16"/>
+  <ellipse cx="144" cy="166" rx="9" ry="16" fill="#e6baa0"/>
+  <ellipse cx="256" cy="166" rx="9" ry="16" fill="#e6baa0"/>
+  <path d="M146 146 C146 106, 170 92, 200 92 C230 92, 254 106, 254 146 L252 186 C250 214, 224 234, 200 234 C176 234, 150 214, 148 186 Z" fill="#e6baa0"/>
+
+  <!-- Facial Features (Clean Vector Esports Style) -->
+  <path d="M162 146 Q178 140 190 146" stroke="#182234" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M210 146 Q222 140 238 146" stroke="#182234" stroke-width="3.6" stroke-linecap="round"/>
+  <ellipse cx="176" cy="158" rx="6" ry="4.5" fill="#101826"/>
+  <ellipse cx="224" cy="158" rx="6" ry="4.5" fill="#101826"/>
+  <circle cx="178" cy="156.5" r="1.6" fill="#5CE68B"/>
+  <circle cx="226" cy="156.5" r="1.6" fill="#5CE68B"/>
+  <path d="M200 160 L196 182 L204 184" stroke="#b88469" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M186 202 Q200 208 214 202" stroke="#9e6650" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Hair & Gear -->
+  <path d='M138 148 C136 105, 168 82, 202 84 C236 86, 266 106, 262 148 C252 126, 232 116, 200 116 C168 116, 148 128, 138 148 Z' fill='#101826'/><path d='M165 92 L182 72 L196 90 L215 70 L226 92' fill='#101826'/>
+  <path d='M168 78 L178 54 L194 68 L200 48 L206 68 L222 54 L232 78 Z' fill='#5CE68B' stroke='#081222' stroke-width='2.5'/>
+       <path d='M130 156 C130 100, 162 78, 200 78 C238 78, 270 100, 270 156' fill='none' stroke='#2b68c4' stroke-width='8' stroke-linecap='round'/>
+       <rect x='120' y='140' width='18' height='42' rx='8' fill='#0c1b33' stroke='#5CE68B' stroke-width='2'/>
+       <rect x='262' y='140' width='18' height='42' rx='8' fill='#0c1b33' stroke='#5CE68B' stroke-width='2'/>
+</svg>
