@@ -8,7 +8,7 @@ const ROSTER_MEMBERS = [
     badge: "MAIN LINEUP",
     group: "main",
     isLeader: false,
-    photo: "assets/players/Ahza.jng",
+    photo: "assets/players/Ahza.jpg",
     birth: "***",
     city: "Kendari ",
     education: "S1 Manajemen",
@@ -44,7 +44,7 @@ const ROSTER_MEMBERS = [
     badge: "MAIN LINEUP/ANALYST",
     group: "main",
     isLeader: false,
-    photo: "assets/players/Haleljpg",
+    photo: "assets/players/Khalil.jpg",
     birth: "***",
     city: "Sumbawa",
     education: "S1 Teknik Sipil",
@@ -170,7 +170,7 @@ const ROSTER_MEMBERS = [
     badge: "CADANGAN",
     group: "sub",
     isLeader: false,
-    photo: "assets/players/Habibi/.jpg",
+    photo: "assets/players/Habibi.jpg",
     birth: "***",
     city: "Jawa",
     education: "Mahasiswa UNRAM",
@@ -191,7 +191,7 @@ const ROSTER_MEMBERS = [
     photo: "assets/players/Dhafin.jpg",
     birth: "***",
     city: "Sumbawa",
-    education: "S1 Akutansi"
+    education: "S1 Akutansi",
     hobby: "Gaming",
     heroes: "Benedetta, Soyou, Claude",
     motto: "Data dan draft yang matang memenangkan separuh pertandingan.",
@@ -515,8 +515,23 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Roster filter tabs
+  // Roster filter tabs (with dynamic counts)
+  const rosterCounts = {
+    all: ROSTER_MEMBERS.length,
+    leader: ROSTER_MEMBERS.filter((m) => m.isLeader).length,
+    main: ROSTER_MEMBERS.filter((m) => m.group === "main").length,
+    sub: ROSTER_MEMBERS.filter((m) => m.group === "sub").length
+  };
+  const rosterFilterLabels = {
+    all: `Semua (${rosterCounts.all})`,
+    leader: `Pemimpin (${rosterCounts.leader})`,
+    main: `Main Lineup (${rosterCounts.main})`,
+    sub: `Cadangan & Staff (${rosterCounts.sub})`
+  };
+
   document.querySelectorAll("[data-roster-filter]").forEach((btn) => {
+    const key = btn.dataset.rosterFilter || "all";
+    if (rosterFilterLabels[key]) btn.textContent = rosterFilterLabels[key];
     btn.addEventListener("click", () => {
       document.querySelectorAll("[data-roster-filter]").forEach((b) => {
         b.classList.remove("is-active");
