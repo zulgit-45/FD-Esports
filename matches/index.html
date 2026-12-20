@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riwayat Pertandingan — FD-Esports</title>
+  <meta
+    name="description"
+    content="Rekap resmi hasil pertandingan tim FD-Esports lengkap dengan skor akhir, tim lawan, tanggal pelaksanaan, dan MVP pertandingan."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body class="is-subpage" data-base="../">
+  <!-- Global Digital Electro Background Layer -->
+  <div class="electro-canvas" aria-hidden="true"></div>
+
+  <!-- Floating Pill Navigation -->
+  <header class="site-header is-scrolled" id="siteHeader">
+    <div class="header-inner">
+      <a href="../" class="brand" aria-label="Beranda FD-Esports">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="20,2 36,10 33,30 20,38 7,30 4,10" fill="#0b1526" stroke="#5CE68B" stroke-width="2" />
+            <path d="M12 13H24V17H16V20H22V24H16V28H12V13Z" fill="#ffffff" />
+            <path d="M23 13H27C29.5 13 31 15 31 20.5C31 26 29.5 28 27 28H23V24H26.2C27.2 24 27.6 23 27.6 20.5C27.6 18 27.2 17 26.2 17H23V13Z" fill="#5CE68B" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">FD-ESPORTS</span>
+          <span class="brand-sub">MPL MLBB SQUAD</span>
+        </span>
+      </a>
+
+      <nav class="pill-nav" aria-label="Navigasi utama">
+        <a href="../" class="nav-link">HOME</a>
+        <a href="../roster/" class="nav-link">ROSTER</a>
+        <a href="./" class="nav-link is-active" aria-current="page">RIWAYAT MATCH</a>
+        <a href="../contact/" class="nav-link">CONTACT</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="../contact/" class="cta-pill">Contact</a>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="../" class="mobile-link">HOME</a>
+      <a href="../roster/" class="mobile-link">ROSTER TIM</a>
+      <a href="./" class="mobile-link is-active" aria-current="page">RIWAYAT MATCH</a>
+      <a href="../contact/" class="mobile-link mobile-link-cta">CONTACT</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Riwayat Pertandingan Section -->
+    <section class="section section-navy page-section" id="matches">
+      <div class="electro-border electro-border-top" aria-hidden="true"></div>
+      <div class="container container-relative">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-kicker">REKAP RESMI KOMPETISI</span>
+            <h1 class="section-title">RIWAYAT PERTANDINGAN</h1>
+          </div>
+          <div class="section-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="match-summary-grid" id="matchSummary">
+          <!-- Populated from script.js -->
+        </div>
+
+        <div class="roster-toolbar match-toolbar">
+          <p class="section-intro">
+            Catatan hasil pertandingan resmi tim FD-Esports lengkap dengan skor akhir, tim lawan, tanggal pelaksanaan, dan MVP pertandingan.
+          </p>
+          <div class="filter-group" role="tablist" aria-label="Filter riwayat pertandingan">
+            <button type="button" class="filter-pill is-active" data-match-filter="all" role="tab" aria-selected="true">
+              Semua Match
+            </button>
+            <button type="button" class="filter-pill" data-match-filter="WIN" role="tab" aria-selected="false">
+              Menang (WIN)
+            </button>
+            <button type="button" class="filter-pill" data-match-filter="LOSE" role="tab" aria-selected="false">
+              Kalah (LOSE)
+            </button>
+          </div>
+        </div>
+
+        <div class="matches-list" id="matchesList">
+          <!-- Match cards rendered dynamically via script.js -->
+        </div>
+      </div>
+      <div class="electro-border electro-border-bottom" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">&copy; 2026 FD-Esports &mdash; Official MPL Mobile Legends Team</p>
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="../roster/">Roster</a>
+        <a href="./" class="is-active" aria-current="page">Riwayat Match</a>
+        <a href="../contact/">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Match Detail Modal -->
+  <div class="modal-backdrop" id="matchModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="modal-badge" id="modalBadge">MPL OFFICIAL</span>
+          <h3 class="modal-title" id="modalTitle">FD-Esports vs Lawan</h3>
+        </div>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Tutup detail pertandingan">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../script.js"></script>
+</body>
+</html>

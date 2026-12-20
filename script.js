@@ -323,12 +323,11 @@ function escapeHtml(text) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  const basePath = document.body.dataset.base || "";
   const header = document.getElementById("siteHeader");
   const hero = document.getElementById("home");
   const menuToggle = document.getElementById("menuToggle");
   const mobileNav = document.getElementById("mobileNav");
-  const navLinks = Array.from(document.querySelectorAll(".pill-nav .nav-link"));
-  const sections = Array.from(document.querySelectorAll("main section[id]"));
   const rosterGrid = document.getElementById("rosterGrid");
   const matchSummary = document.getElementById("matchSummary");
   const matchesList = document.getElementById("matchesList");
@@ -352,13 +351,19 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function updateHeaderState() {
-    if (!header || !hero) return;
+    if (!header) return;
+    if (!hero) {
+      header.classList.add("is-scrolled");
+      return;
+    }
     const heroBottom = hero.getBoundingClientRect().bottom;
     header.classList.toggle("is-scrolled", heroBottom <= 96);
   }
 
   updateHeaderState();
-  window.addEventListener("scroll", updateHeaderState, { passive: true });
+  if (hero) {
+    window.addEventListener("scroll", updateHeaderState, { passive: true });
+  }
 
   if (menuToggle && mobileNav) {
     menuToggle.addEventListener("click", () => {
@@ -373,22 +378,6 @@ document.addEventListener("DOMContentLoaded", () => {
         menuToggle.setAttribute("aria-expanded", "false");
       });
     });
-  }
-
-  if ("IntersectionObserver" in window && sections.length > 0) {
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const id = entry.target.getAttribute("id");
-          navLinks.forEach((link) => {
-            link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
-          });
-        });
-      },
-      { rootMargin: "-40% 0px -45% 0px" }
-    );
-    sections.forEach((sec) => sectionObserver.observe(sec));
   }
 
   // Render 11 Roster Flip Cards
@@ -419,7 +408,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <div class="roster-card roster-face roster-face-front">
                 <div class="roster-photo-wrap">
                   <img
-                    src="${escapeHtml(member.photo)}"
+                    src="${escapeHtml(basePath + member.photo)}"
                     alt="Foto ${escapeHtml(member.ign)} — ${escapeHtml(member.fullName)}"
                     class="roster-photo"
                     loading="lazy"
